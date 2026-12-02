@@ -46,7 +46,7 @@ CONFIGURATIONS_PATH = os.path.join(FILES_PATH, "configuration")
 CONFIGURATION_PATH = os.path.join(CONFIGURATIONS_PATH, "localhost_config.json")
 MODELS_PATH = os.path.join(FILES_PATH, "models")
 MODEL_VERSION = os.environ.get("PLANDEV_VERSION", sorted(COMPATIBLE_PLANDEV_VERSIONS)[-1]) # Default to latest compatible version
-MODEL_JAR = os.path.join(MODELS_PATH, f"banananation-{MODEL_VERSION}.jar")
+MODEL_JAR = os.path.join(MODELS_PATH, f"banananation-{MODEL_VERSION}.0.jar") # Assume patch version .0
 MODEL_NAME = "banananation"
 
 def get_test_runner():

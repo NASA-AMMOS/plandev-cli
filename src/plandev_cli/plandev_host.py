@@ -8,8 +8,7 @@ from base64 import b64decode
 from attrs import define, field
 
 COMPATIBLE_PLANDEV_VERSIONS = [
-    "4.4.0",
-    "4.4.1"
+    "4.4"
 ]
 
 class PlanDevHostVersionError(RuntimeError):
@@ -313,7 +312,9 @@ class PlanDevHost:
             # Otherwise, it could just be a failed connection
             raise
 
-        if host_version not in COMPATIBLE_PLANDEV_VERSIONS:
+        # Consider the host version compatible if the major and minor version match
+        host_major_minor = ".".join(host_version.split(".")[:2])
+        if host_major_minor not in COMPATIBLE_PLANDEV_VERSIONS:
             raise PlanDevHostVersionError(f"Incompatible PlanDev version: {host_version}")
 
 
